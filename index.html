@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerPilot AI — Your Career. On Autopilot.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Free & Open-Source Resume Parsing Libraries (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+</head>
+<body>
+  <!-- Toast Notifications Container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Global Loading Overlay -->
+  <div id="loading-overlay" class="hidden">
+    <div class="spinner"></div>
+    <p id="loading-text">Analyzing your resume...</p>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" id="nav-logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="#0F2C59"/>
+          <path d="M8 22L16 8L24 22L16 18.5L8 22Z" fill="#3B82F6"/>
+          <path d="M16 8L24 22L16 18.5V8Z" fill="#93C5FD"/>
+        </svg>
+        <div class="logo-text">
+          <span class="logo-title">CareerPilot <span class="accent">AI</span></span>
+          <span class="logo-tagline">Your Career. On Autopilot.</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="public-nav">
+        <a href="#how-it-works">How It Works</a>
+        <a href="#features">Features</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" title="Toggle Light/Dark Mode" aria-label="Toggle Theme">
+          <span id="theme-icon">🌙</span>
+        </button>
+        <button id="btn-open-auth" class="btn btn-outline btn-sm">Login / Sign Up</button>
+        <button id="btn-go-dashboard" class="btn btn-primary btn-sm hidden">Dashboard</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== LANDING PAGE VIEW ==================== -->
+  <main id="landing-view">
+    <section class="hero">
+      <div class="hero-content">
+        <span class="badge">Free &amp; Privacy-First AI Career Platform</span>
+        <h1>Upload Your Resume. Discover Your Opportunities. Accelerate Your Career.</h1>
+        <p class="hero-subtitle">
+          CareerPilot AI parses your real resume in your browser, computes an explainable ATS score, suggests concrete improvements, and matches you with live job openings—without fake data or hidden fees.
+        </p>
+        <div class="hero-cta">
+          <button id="hero-upload-btn" class="btn btn-primary btn-lg">
+            Upload Your Resume
+          </button>
+          <button id="hero-jobs-btn" class="btn btn-outline btn-lg">
+            Find My Dream Job
+          </button>
+        </div>
+        <p class="hero-note">Supports PDF, DOCX, and TXT • 100% client-side parsing available • No credit card required</p>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section">
+      <div class="section-header">
+        <h2>How CareerPilot AI Works</h2>
+        <p>Four transparent steps from resume upload to tracked job applications.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card step-card">
+          <div class="step-num">1</div>
+          <h3>Upload Resume</h3>
+          <p>Drop your PDF, DOCX, or TXT file. Text is extracted locally using PDF.js and Mammoth.js.</p>
+        </div>
+        <div class="card step-card">
+          <div class="step-num">2</div>
+          <h3>A–Z Analysis &amp; ATS Score</h3>
+          <p>Review extracted skills, sections, formatting, and an evidence-based ATS score with clear deductions.</p>
+        </div>
+        <div class="card step-card">
+          <div class="step-num">3</div>
+          <h3>Accept or Edit Fixes</h3>
+          <p>Approve, reject, or edit every wording recommendation. Download your updated resume anytime.</p>
+        </div>
+        <div class="card step-card">
+          <div class="step-num">4</div>
+          <h3>Match &amp; Apply</h3>
+          <p>Discover real openings from public job APIs, check skill gaps, generate cover letters, and track status.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section alt-bg">
+      <div class="section-header">
+        <h2>Built for Real Job Seekers</h2>
+        <p>Practical tools without fake vacancies, random scores, or dark patterns.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Evidence-Based ATS Scoring</h3>
+          <p>Scores are calculated from measurable checks: contact details, sections, keyword depth, action verbs, and readability.</p>
+        </div>
+        <div class="card">
+          <h3>Live Job Discovery</h3>
+          <p>Pulls genuine remote and global listings from public APIs (Remotive &amp; Arbeitnow) with direct official apply links.</p>
+        </div>
+        <div class="card">
+          <h3>CareerPilot Auto Apply</h3>
+          <p>Configure strict rules, consent, and daily limits. Platforms requiring CAPTCHA or login are queued safely for manual apply.</p>
+        </div>
+        <div class="card">
+          <h3>AI Cover Letter Generator</h3>
+          <p>Draft tailored cover letters using only your verified resume details and the target job description.</p>
+        </div>
+        <div class="card">
+          <h3>Skill Gap Analysis</h3>
+          <p>Compare your extracted skills against live job listings with direct links to free Microsoft Learn and freeCodeCamp paths.</p>
+        </div>
+        <div class="card">
+          <h3>Privacy-First Storage</h3>
+          <p>Prototype mode keeps data in your browser. Optional free-tier Supabase/Firebase setup is documented in the README.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="section">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Privacy Policy (Summary)</h3>
+          <p>Your uploaded resume is parsed directly inside your browser. CareerPilot AI does not sell your data or share your resume with third parties without your explicit action. You can delete your account and all stored local data at any time from Settings.</p>
+        </div>
+        <div class="card">
+          <h3>Terms &amp; Conditions (Summary)</h3>
+          <p>ATS scores are estimates based on common recruitment heuristics and do not represent any single employer's proprietary system. Job listings are retrieved from public feeds; always verify details on the official application page. Automated submission never bypasses CAPTCHAs or platform terms.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section alt-bg">
+      <div class="section-header">
+        <h2>Contact &amp; Support</h2>
+        <p>Need help configuring free APIs or hosting? Send a message or review the included README.md guide.</p>
+      </div>
+      <form id="contact-form" class="card form-narrow">
+        <div class="form-group">
+          <label for="contact-name">Full Name</label>
+          <input type="text" id="contact-name" required placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label for="contact-email">Email Address</label>
+          <input type="email" id="contact-email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="contact-msg">Message</label>
+          <textarea id="contact-msg" rows="3" required placeholder="How can we help?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+    </section>
+
+    <footer class="footer">
+      <p>© <span id="year"></span> CareerPilot AI — Your Career. On Autopilot. Open-source &amp; free-tier friendly.</p>
+    </footer>
+  </main>
+
+  <!-- ==================== DASHBOARD VIEW ==================== -->
+  <div id="dashboard-view" class="dashboard-layout hidden">
+    <aside class="sidebar">
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="overview">Overview</button>
+        <button class="nav-item" data-tab="resume">My Resume</button>
+        <button class="nav-item" data-tab="analysis">Resume Analysis</button>
+        <button class="nav-item" data-tab="improvements">Resume Improvements</button>
+        <button class="nav-item" data-tab="jobs">Recommended Jobs</button>
+        <button class="nav-item" data-tab="saved">Saved Jobs</button>
+        <button class="nav-item" data-tab="auto-apply">Auto Apply</button>
+        <button class="nav-item" data-tab="tracker">Application Tracker</button>
+        <button class="nav-item" data-tab="cover-letter">Cover Letter Generator</button>
+        <button class="nav-item" data-tab="skill-gap">Skill Gap Analysis</button>
+        <button class="nav-item" data-tab="alerts">Email Alerts</button>
+        <button class="nav-item" data-tab="profile">Profile</button>
+        <button class="nav-item" data-tab="settings">Settings</button>
+        <button class="nav-item danger" id="btn-logout">Logout</button>
+      </nav>
+    </aside>
+
+    <section class="dashboard-content">
+      <!-- 1. Overview Tab -->
+      <div class="tab-panel active" id="tab-overview">
+        <div class="panel-header">
+          <h2>Welcome back, <span id="overview-user-name">Job Seeker</span></h2>
+          <p>Your live resume health, job matches, and application progress.</p>
+        </div>
+        <div class="grid-4 stats-grid">
+          <div class="card stat-card">
+            <span class="stat-label">Estimated ATS Score</span>
+            <strong class="stat-value" id="stat-ats">--/100</strong>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Extracted Skills</span>
+            <strong class="stat-value" id="stat-skills">0</strong>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Matching Jobs</span>
+            <strong class="stat-value" id="stat-jobs">0</strong>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Tracked Applications</span>
+            <strong class="stat-value" id="stat-apps">0</strong>
+          </div>
+        </div>
+        <div class="card mt-2">
+          <h3>Quick Actions</h3>
+          <div class="btn-row">
+            <button class="btn btn-primary" data-jump="resume">Upload / Replace Resume</button>
+            <button class="btn btn-outline" data-jump="jobs">Fetch Live Jobs</button>
+            <button class="btn btn-outline" data-jump="improvements">Review Suggestions</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. My Resume Upload Tab -->
+      <div class="tab-panel" id="tab-resume">
+        <div class="panel-header">
+          <h2>My Resume</h2>
+          <p>Upload a PDF, DOCX, or TXT file. Processing happens locally in your browser.</p>
+        </div>
+        <div id="drop-zone" class="drop-zone card">
+          <div class="drop-icon">📄</div>
+          <h3>Drag &amp; Drop Your Resume Here</h3>
+          <p>Supported formats: <strong>.pdf, .docx, .txt</strong> (Max 5 MB)</p>
+          <input type="file" id="resume-file-input" accept=".pdf,.docx,.txt" hidden />
+          <button id="btn-browse-resume" class="btn btn-primary">Select File</button>
+        </div>
+
+        <div id="resume-meta-card" class="card mt-2 hidden">
+          <div class="flex-between">
+            <div>
+              <h3 id="resume-filename">No file uploaded</h3>
+              <p class="muted" id="resume-file-info"></p>
+            </div>
+            <div class="btn-row">
+              <button id="btn-reanalyze" class="btn btn-outline btn-sm">Re-analyze</button>
+              <button id="btn-delete-resume" class="btn btn-danger btn-sm">Delete Resume</button>
+            </div>
+          </div>
+          <div class="form-group mt-1">
+            <label for="raw-resume-text">Extracted Resume Text (Read-only preview)</label>
+            <textarea id="raw-resume-text" rows="10" readonly></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Resume Analysis & ATS Score Tab -->
+      <div class="tab-panel" id="tab-analysis">
+        <div class="panel-header">
+          <h2>Resume Analysis &amp; ATS Score</h2>
+          <p>Evidence-based assessment generated strictly from your uploaded resume content.</p>
+        </div>
+        <div id="analysis-empty" class="card empty-state">
+          <p>No resume analyzed yet. Upload your resume in <strong>My Resume</strong> to see your A–Z breakdown.</p>
+        </div>
+        <div id="analysis-results" class="hidden">
+          <div class="grid-2">
+            <div class="card ats-score-card">
+              <h3>Estimated ATS Score</h3>
+              <div class="score-circle">
+                <span id="ats-total-score">0</span>
+                <small>/ 100</small>
+              </div>
+              <p class="muted">Heuristic estimate based on parsing, structure, keywords, and readability. Does not guarantee any single employer's ATS result.</p>
+            </div>
+            <div class="card">
+              <h3>Category Breakdown</h3>
+              <div id="ats-categories" class="bars-list"></div>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-2">
+            <div class="card">
+              <h3>Candidate Snapshot</h3>
+              <ul class="detail-list" id="analysis-candidate-info"></ul>
+            </div>
+            <div class="card">
+              <h3>Detected Sections &amp; Deductions</h3>
+              <ul class="detail-list" id="analysis-deductions"></ul>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-2">
+            <div class="card">
+              <h3>Technical &amp; Hard Skills</h3>
+              <div id="analysis-tech-skills" class="tag-list"></div>
+            </div>
+            <div class="card">
+              <h3>Soft Skills &amp; Action Verbs</h3>
+              <div id="analysis-soft-skills" class="tag-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Resume Improvements Tab -->
+      <div class="tab-panel" id="tab-improvements">
+        <div class="panel-header flex-between">
+          <div>
+            <h2>Resume Improvement Recommendations</h2>
+            <p>Accept, reject, or edit each suggestion. No fabricated experience or metrics are ever added.</p>
+          </div>
+          <div class="btn-row">
+            <button id="btn-apply-all" class="btn btn-primary btn-sm">Apply All</button>
+            <button id="btn-keep-original" class="btn btn-outline btn-sm">Keep Original</button>
+            <button id="btn-download-resume" class="btn btn-outline btn-sm">Download Updated (.html)</button>
+          </div>
+        </div>
+        <div id="suggestions-container"></div>
+        <div class="card mt-2">
+          <h3>Updated Resume Preview</h3>
+          <pre id="updated-resume-preview" class="preview-box">Upload a resume to preview updates.</pre>
+        </div>
+      </div>
+
+      <!-- 5. Recommended Jobs Tab -->
+      <div class="tab-panel" id="tab-jobs">
+        <div class="panel-header flex-between">
+          <div>
+            <h2>Live Job Discovery &amp; Matching</h2>
+            <p>Fetches genuine openings from public feeds (Remotive &amp; Arbeitnow). No fake jobs.</p>
+          </div>
+          <button id="btn-fetch-jobs" class="btn btn-primary">Fetch Live Jobs</button>
+        </div>
+        <div class="card filter-bar">
+          <input type="text" id="job-search-input" placeholder="Search title, skill, or company..." />
+          <select id="job-min-match">
+            <option value="0">All Match Scores</option>
+            <option value="60">60%+ (Moderate &amp; up)</option>
+            <option value="75">75%+ (Strong &amp; up)</option>
+            <option value="90">90%+ (Excellent)</option>
+          </select>
+          <select id="job-source-select">
+            <option value="all">All Public Sources</option>
+            <option value="Remotive">Remotive</option>
+            <option value="Arbeitnow">Arbeitnow</option>
+          </select>
+        </div>
+        <div id="jobs-status-msg" class="muted mt-1"></div>
+        <div id="jobs-list" class="jobs-grid mt-1"></div>
+      </div>
+
+      <!-- 6. Saved Jobs Tab -->
+      <div class="tab-panel" id="tab-saved">
+        <div class="panel-header">
+          <h2>Saved Jobs</h2>
+          <p>Jobs you bookmarked for later review or application.</p>
+        </div>
+        <div id="saved-jobs-list" class="jobs-grid"></div>
+      </div>
+
+      <!-- 7. Auto Apply Tab -->
+      <div class="tab-panel" id="tab-auto-apply">
+        <div class="panel-header">
+          <h2>CareerPilot Auto Apply</h2>
+          <p>Configure your rules. Because public job boards restrict unauthorized bots and use CAPTCHAs, unsupported platforms are safely queued as <strong>Manual Application Required</strong>.</p>
+        </div>
+        <form id="auto-apply-form" class="card">
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="aa-roles">Preferred Roles (comma-separated)</label>
+              <input type="text" id="aa-roles" placeholder="e.g., Support Engineer, Frontend Developer" />
+            </div>
+            <div class="form-group">
+              <label for="aa-location">Preferred Location</label>
+              <input type="text" id="aa-location" placeholder="e.g., Remote, Hyderabad, India" />
+            </div>
+            <div class="form-group">
+              <label for="aa-min-match">Minimum Match %</label>
+              <input type="number" id="aa-min-match" min="50" max="100" value="75" />
+            </div>
+            <div class="form-group">
+              <label for="aa-max-day">Max Applications Per Day</label>
+              <input type="number" id="aa-max-day" min="1" max="50" value="10" />
+            </div>
+            <div class="form-group">
+              <label for="aa-excluded">Excluded Companies (comma-separated)</label>
+              <input type="text" id="aa-excluded" placeholder="Optional" />
+            </div>
+            <div class="form-group">
+              <label for="aa-workmode">Work Mode</label>
+              <select id="aa-workmode">
+                <option value="Any">Any</option>
+                <option value="Remote">Remote</option>
+                <option value="Hybrid">Hybrid</option>
+                <option value="Onsite">Onsite</option>
+              </select>
+            </div>
+          </div>
+          <label class="checkbox-label mt-1">
+            <input type="checkbox" id="aa-consent" />
+            I authorize CareerPilot AI to prepare application packages and queue matching jobs according to these rules. I understand no CAPTCHA or login restriction will be bypassed.
+          </label>
+          <div class="btn-row mt-2">
+            <button type="submit" class="btn btn-primary">Save &amp; Enable Auto Apply</button>
+            <button type="button" id="btn-pause-aa" class="btn btn-outline">Pause Auto Apply</button>
+            <button type="button" id="btn-stop-aa" class="btn btn-danger">Stop Auto Apply</button>
+          </div>
+          <p class="mt-1 muted">Current Status: <strong id="aa-status-badge">Disabled</strong></p>
+        </form>
+      </div>
+
+      <!-- 8. Application Tracker Tab -->
+      <div class="tab-panel" id="tab-tracker">
+        <div class="panel-header flex-between">
+          <div>
+            <h2>Application Tracker</h2>
+            <p>Track discovered, saved, ready, submitted, and interview-stage applications.</p>
+          </div>
+          <button id="btn-add-manual-app" class="btn btn-primary btn-sm">+ Log Application</button>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Source</th>
+                <th>Match %</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="tracker-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 9. Cover Letter Generator Tab -->
+      <div class="tab-panel" id="tab-cover-letter">
+        <div class="panel-header">
+          <h2>AI Cover Letter Generator</h2>
+          <p>Generates a tailored draft strictly from your resume skills and the target job details.</p>
+        </div>
+        <div class="card">
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="cl-company">Company Name</label>
+              <input type="text" id="cl-company" placeholder="e.g., Acme Corp" />
+            </div>
+            <div class="form-group">
+              <label for="cl-role">Job Title</label>
+              <input type="text" id="cl-role" placeholder="e.g., Software Engineer" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cl-jd">Job Description / Key Requirements</label>
+            <textarea id="cl-jd" rows="4" placeholder="Paste the job description here..."></textarea>
+          </div>
+          <div class="btn-row">
+            <button id="btn-generate-cl" class="btn btn-primary">Generate Cover Letter</button>
+            <button id="btn-copy-cl" class="btn btn-outline">Copy Text</button>
+            <button id="btn-download-cl" class="btn btn-outline">Download (.txt)</button>
+          </div>
+          <div class="form-group mt-2">
+            <label for="cl-output">Editable Cover Letter</label>
+            <textarea id="cl-output" rows="12"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10. Skill Gap Analysis Tab -->
+      <div class="tab-panel" id="tab-skill-gap">
+        <div class="panel-header">
+          <h2>Skill Gap Analysis &amp; Learning Roadmap</h2>
+          <p>Compares your extracted resume skills with high-demand skills from fetched live jobs.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Your Existing Skills</h3>
+            <div id="sg-existing" class="tag-list"></div>
+          </div>
+          <div class="card">
+            <h3>Missing High-Demand Skills</h3>
+            <div id="sg-missing" class="tag-list"></div>
+          </div>
+        </div>
+        <div class="card mt-2">
+          <h3>Recommended Free Learning Resources</h3>
+          <ul class="resource-list" id="sg-resources">
+            <li><a href="https://learn.microsoft.com/" target="_blank" rel="noopener">Microsoft Learn</a> — Free cloud, Azure, Microsoft 365, and developer learning paths.</li>
+            <li><a href="https://www.freecodecamp.org/" target="_blank" rel="noopener">freeCodeCamp</a> — Free verified certifications in Web Development, Python, Data Analysis, and SQL.</li>
+            <li><a href="https://developer.mozilla.org/" target="_blank" rel="noopener">MDN Web Docs</a> — Official documentation for HTML, CSS, and JavaScript.</li>
+            <li><a href="https://roadmap.sh/" target="_blank" rel="noopener">roadmap.sh</a> — Community-driven step-by-step career roadmaps.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 11. Email Alerts Tab -->
+      <div class="tab-panel" id="tab-alerts">
+        <div class="panel-header">
+          <h2>Email Alerts &amp; Notifications</h2>
+          <p>Configure your preferences. Note: sending automated emails requires a free-tier backend service (e.g., Resend, Brevo, or EmailJS — see README.md).</p>
+        </div>
+        <form id="alerts-form" class="card form-narrow">
+          <div class="form-group">
+            <label for="alert-email">Notification Email</label>
+            <input type="email" id="alert-email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="alert-freq">Frequency</label>
+            <select id="alert-freq">
+              <option value="immediately">Immediately</option>
+              <option value="daily">Daily Summary</option>
+              <option value="weekly">Weekly Report</option>
+            </select>
+          </div>
+          <label class="checkbox-label"><input type="checkbox" id="alert-jobs" checked /> New matching job alerts</label>
+          <label class="checkbox-label"><input type="checkbox" id="alert-apps" checked /> Application status notifications</label>
+          <label class="checkbox-label"><input type="checkbox" id="alert-resume" checked /> Resume improvement alerts</label>
+          <button type="submit" class="btn btn-primary mt-1">Save Alert Preferences</button>
+        </form>
+      </div>
+
+      <!-- 12. Profile Tab -->
+      <div class="tab-panel" id="tab-profile">
+        <div class="panel-header">
+          <h2>User Profile</h2>
+          <p>Manage your account details stored for this browser session.</p>
+        </div>
+        <form id="profile-form" class="card form-narrow">
+          <div class="form-group">
+            <label for="prof-name">Full Name</label>
+            <input type="text" id="prof-name" required />
+          </div>
+          <div class="form-group">
+            <label for="prof-email">Email</label>
+            <input type="email" id="prof-email" required />
+          </div>
+          <div class="form-group">
+            <label for="prof-location">Target Location</label>
+            <input type="text" id="prof-location" placeholder="e.g., Hyderabad, India / Remote" />
+          </div>
+          <button type="submit" class="btn btn-primary">Save Profile</button>
+        </form>
+      </div>
+
+      <!-- 13. Settings Tab -->
+      <div class="tab-panel" id="tab-settings">
+        <div class="panel-header">
+          <h2>Settings &amp; Data Privacy</h2>
+          <p>Control your local data and theme preferences.</p>
+        </div>
+        <div class="card form-narrow">
+          <h3>Danger Zone</h3>
+          <p class="muted">Deleting your data permanently removes your resume, analysis, saved jobs, and tracker history from browser storage.</p>
+          <button id="btn-delete-all-data" class="btn btn-danger mt-1">Delete Account &amp; All Data</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== AUTH MODAL ==================== -->
+  <div id="auth-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="btn-close-auth" aria-label="Close">&times;</button>
+      <h2 id="auth-modal-title">Login to CareerPilot AI</h2>
+      <p class="muted">Local prototype account mode. For production multi-device auth, connect Supabase/Firebase (free tier) using the README guide.</p>
+      <form id="auth-form" class="mt-1">
+        <div class="form-group" id="auth-name-group">
+          <label for="auth-name">Full Name</label>
+          <input type="text" id="auth-name" placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label for="auth-email">Email Address</label>
+          <input type="email" id="auth-email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="auth-password">Password</label>
+          <input type="password" id="auth-password" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary full-width" id="auth-submit-btn">Continue to Dashboard</button>
+      </form>
+      <div class="auth-switch mt-1">
+        <button type="button" class="link-btn" id="auth-toggle-mode">Need an account? Sign Up</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
